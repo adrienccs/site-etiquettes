@@ -112,6 +112,20 @@ final class Mailer
             return null;
         }
         $g = $this->cfg['google'] ?? [];
-        return new GmailApi((string) ($g['service_account'] ?? ''), (string) ($g['sender'] ?? 'contact@copycolor.fr'));
+        return new GmailApi(self::serviceAccountFile((string) ($g['service_account'] ?? '')),
+            (string) ($g['sender'] ?? 'contact@copycolor.fr'));
+    }
+
+    /**
+     * Clé du compte de service : celle de la configuration si le fichier existe, sinon la clé commune
+     * à tous les sites, rangée dans le dossier voisin copycolor-fr/config/ de l'hébergement.
+     */
+    private static function serviceAccountFile(string $configured): string
+    {
+        if ($configured !== '' && is_file($configured)) {
+            return $configured;
+        }
+        $shared = dirname(__DIR__, 3) . '/copycolor-fr/config/google-service-account.json';
+        return is_file($shared) ? $shared : $configured;
     }
 }

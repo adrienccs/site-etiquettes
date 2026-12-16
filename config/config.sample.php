@@ -42,7 +42,7 @@ return [
         'transport'   => 'gmail_api',
         'google'      => [
             // chemin ABSOLU du JSON du compte de service (hors du web), le même pour tous les sites
-            'service_account' => '/home/CHANGER/copycolor-fr/config/google-service-account.json',
+            'service_account' => '',   // vide = clé commune copycolor-fr/config/google-service-account.json (dossier voisin)
             'sender'          => 'contact@copycolor.fr',   // boîte Workspace d'envoi (devient l'expéditeur)
         ],
     ],
