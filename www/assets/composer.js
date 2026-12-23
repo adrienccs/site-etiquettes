@@ -137,7 +137,8 @@ class Component {
       red: { bg: '#C62F35', fg: '#FFFFFF', ink: '#C62F35', label: 'Rouge' },
       violet: { bg: '#6E52C2', fg: '#FFFFFF', ink: '#6E52C2', label: 'Violet' },
       blue: { bg: '#2F6FB5', fg: '#FFFFFF', ink: '#2F6FB5', label: 'Bleu' },
-      ink: { bg: '#2D2D31', fg: '#FFFFFF', ink: '#2D2D31', label: 'Noir' }
+      ink: { bg: '#2D2D31', fg: '#FFFFFF', ink: '#2D2D31', label: 'Noir' },
+      white: { bg: '#FFFFFF', fg: '#2D2D31', ink: '#2D2D31', label: 'Blanc' }
     };
     const FOOT_PARTS = [[[0.6063, 0.0921], [0.5972, 0.072], [0.5767, 0.0562], [0.5451, 0.045], [0.5083, 0.0415], [0.4718, 0.046], [0.4413, 0.058], [0.4213, 0.0756], [0.4149, 0.0961], [0.4241, 0.1176], [0.4463, 0.1343], [0.4784, 0.145], [0.5153, 0.148], [0.5516, 0.143], [0.5816, 0.1306], [0.6008, 0.1127]], [[0.4147, 0.123], [0.4062, 0.1059], [0.3866, 0.092], [0.3589, 0.0832], [0.3273, 0.0811], [0.2967, 0.0858], [0.2716, 0.0967], [0.2565, 0.1111], [0.2519, 0.1286], [0.2596, 0.1458], [0.2786, 0.16], [0.3058, 0.1691], [0.3393, 0.1716], [0.37, 0.1669], [0.3951, 0.156], [0.4108, 0.1406]], [[0.9074, 0.1227], [0.8915, 0.0841], [0.8549, 0.0526], [0.8032, 0.0328], [0.7404, 0.0281], [0.6834, 0.0398], [0.6374, 0.0652], [0.6094, 0.1005], [0.6036, 0.1404], [0.6208, 0.1787], [0.6586, 0.2097], [0.7111, 0.2286], [0.7703, 0.2325], [0.8272, 0.2208], [0.8732, 0.1954], [0.9001, 0.1625]], [[0.2694, 0.1757], [0.2462, 0.1484], [0.1968, 0.1382], [0.1472, 0.1505], [0.1277, 0.1787], [0.1497, 0.2063], [0.2003, 0.2172], [0.2511, 0.2042]], [[0.17, 0.2423], [0.1493, 0.2194], [0.107, 0.2113], [0.0652, 0.2223], [0.0497, 0.2465], [0.0694, 0.2697], [0.1129, 0.2783], [0.1556, 0.2667]], [[0.1847, 0.3301], [0.1396, 0.3624], [0.1057, 0.4055], [0.0852, 0.4642], [0.0799, 0.5247], [0.1372, 0.7375], [0.1768, 0.8229], [0.2123, 0.8719], [0.2539, 0.9079], [0.2995, 0.9321], [0.3657, 0.9529], [0.4484, 0.9678], [0.5215, 0.9724], [0.5946, 0.9686], [0.6722, 0.9556], [0.7364, 0.9374], [0.7924, 0.9101], [0.8332, 0.8728], [0.8613, 0.8263], [0.8884, 0.7469], [0.94, 0.5187], [0.9496, 0.4439], [0.9441, 0.3678], [0.9138, 0.3127], [0.8682, 0.2824], [0.7893, 0.2587], [0.6801, 0.2439], [0.5542, 0.2405], [0.441, 0.2477], [0.3589, 0.2616], [0.272, 0.2902]]];
     const footPath = (W, H, mirror) => FOOT_PARTS.map((pts) => 'M' + pts.map(([x, y]) => `${(mirror ? 1 - x : x) * W} ${y * H}`).join(' L') + ' Z').join(' ');
@@ -209,11 +210,13 @@ class Component {
       const radius = p.round ? '999px' : (p.foot ? '0' : `${p.r * k}px`);
       const vars = c.auto ? `--i1: ${fg}; --i2: color-mix(in srgb, ${fg} 65%, ${bg}); --i3: color-mix(in srgb, ${fg} 40%, ${bg}); --e: ${bg}; --k: ${fg};` : '';
       const outline = !!pp && fg !== '#FFFFFF';
+      // fond blanc : liseré gris à l'écran seulement, sinon l'étiquette disparaît sur la page blanche
+      const edge = !pp && !p.foot && String(bg).toUpperCase() === '#FFFFFF';
       // Pas d'illustration (fond illustré, « Aucune », pied) : le texte se recentre
       const noIcon = !!(p.foot || pp || (c.picto === 'none' && !c.customUrl));
       return {
         pcls: pc.cls, text: txt, has2,
-        box: `width: ${W}px; height: ${H}px; flex: none; border-radius: ${radius}; ${pc.css} color: ${fg}; ${colLayout ? `flex-direction: column; justify-content: center; gap: ${short * 0.03}px; padding: 0 ${short * 0.08}px;` : `padding: 0 ${H * 0.18}px; gap: ${H * 0.14}px;`} ${p.foot ? `clip-path: path('${footPath(W, H, false)}'); padding-top: ${H * 0.28}px;` : ''} ${noIcon && !colLayout ? 'justify-content: center;' : ''} ${shadow ? 'box-shadow: 0 6px 18px rgba(0,0,0,.35);' : ''} ${rot ? 'transform: rotate(-90deg);' : ''}`,
+        box: `width: ${W}px; height: ${H}px; flex: none; border-radius: ${radius}; ${pc.css} color: ${fg}; ${colLayout ? `flex-direction: column; justify-content: center; gap: ${short * 0.03}px; padding: 0 ${short * 0.08}px;` : `padding: 0 ${H * 0.18}px; gap: ${H * 0.14}px;`} ${p.foot ? `clip-path: path('${footPath(W, H, false)}'); padding-top: ${H * 0.28}px;` : ''} ${noIcon && !colLayout ? 'justify-content: center;' : ''} ${(shadow || edge) ? `box-shadow: ${[edge ? 'inset 0 0 0 1px #CFCFC8' : '', shadow ? '0 6px 18px rgba(0,0,0,.35)' : ''].filter(Boolean).join(', ')};` : ''} ${rot ? 'transform: rotate(-90deg);' : ''}`,
         icon: (noIcon || c.customUrl) ? 'display: none' : `width: ${ico}px; height: ${ico}px; flex: none; ${vars}`,
         img: (p.foot || pp || !c.customUrl) ? 'display: none' : `width: ${ico}px; height: ${ico}px; flex: none; object-fit: contain`,
         col: `display: flex; flex-direction: column; min-width: 0; ${(colLayout || noIcon) ? 'align-items: center; text-align: center;' : ''} ${p.foot ? 'transform: rotate(-90deg); white-space: nowrap;' : ''}`,

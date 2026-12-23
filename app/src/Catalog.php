@@ -43,7 +43,7 @@ final class Catalog
     public const FONTS = ['fredoka', 'pacifico', 'archivo', 'patrick'];
     public const COLORS = [
         'lime' => '#B1D36B', 'pink' => '#EE5F90', 'teal' => '#3E9C8C', 'orange' => '#F2994A',
-        'red' => '#C62F35', 'violet' => '#6E52C2', 'blue' => '#2F6FB5', 'ink' => '#2D2D31',
+        'red' => '#C62F35', 'violet' => '#6E52C2', 'blue' => '#2F6FB5', 'ink' => '#2D2D31', 'white' => '#FFFFFF',
     ];
     public const PICTOS = ['none', 'i-licorne', 'i-pompier', 'i-fleur', 'i-dino', 'i-fusee', 'i-chat', 'i-arc', 'i-papillon'];
     public const PATTERNS = ['cactus', 'feuilles', 'chats', 'abeilles', 'marguerites', 'mer', 'noel', 'herbier', 'automne',
